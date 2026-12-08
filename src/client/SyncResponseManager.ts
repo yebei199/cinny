@@ -123,6 +123,14 @@ export class SyncResponseManager implements Disposable {
       if (err) console.error(err);
       this.firstSync = false;
       this.callbacks.onSyncToken(nextBatch);
+      return;
+    }
+
+    // A long-poll that times out with nothing new returns next_batch === since
+    // (Tuwunel does this). The token observable drops equal values, so
+    // handleSyncToken never fires and the loop would stop; continue it here.
+    if (nextBatch === currentSyncToken) {
+      this.callbacks.onSyncToken(nextBatch);
     }
   }
 
