@@ -16,7 +16,6 @@
 
 | 提交 | 内容 |
 | --- | --- |
-| `fix(sync)` | tuwunel 长轮询空超时返回 `next_batch == since`，令牌 observable 丢弃相同值，同步循环停住（上游讨论 #3197） |
 | `build(docker)` | 构建阶段跑在构建机架构，目标阶段零 `RUN`，在 amd64 上构建 arm64 不需要 QEMU |
 | `build(docker)` | Bun 装依赖、Node 跑 vite：vanilla-extract 经 `require-like` 调用 Bun 没实现的 `Module._load`（oven-sh/bun#9860） |
 
