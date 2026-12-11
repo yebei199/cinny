@@ -3,10 +3,9 @@
 上游 `cinnyapp/cinny` 的 fork，给自建 Matrix 服务器 `matrix.cryptorust.uk`（tuwunel）用。
 只有这个文件是 fork 独有的说明；其余文档是上游的。
 
-**现状（2026-12-10）：fork 处于备用状态。** 唯一改运行时行为的补丁 `fix(sync)` 已被上游 v5.0.2 的 #3209
-取代，`src/` 与上游一致。https://cinny.cryptorust.uk 已停用（为了少一个对外服务）；配置留在 infra 仓库，
-恢复上线时直接用上游镜像 `ghcr.io/cinnyapp/cinny`，不从这里构建。只有上游再出等不及的问题，才在 `dev`
-上打补丁、恢复自建镜像。
+**现状（2026-12-11）：fork 处于备用状态。** 唯一改运行时行为的补丁 `fix(sync)` 已被上游 v5.0.2 的 #3209
+取代，`src/` 与上游一致。https://cinny.cryptorust.uk 直接跑上游镜像 `ghcr.io/cinnyapp/cinny`，不从这里构建。
+只有上游再出等不及的问题，才在 `dev` 上打补丁、恢复自建镜像。
 
 ## 维护方式（2026-12-08 定）
 
@@ -37,8 +36,8 @@
 
 ## 构建与发版
 
-- 恢复上线（上游镜像）在 infra 仓库：`fnox exec -- just k3s-apply apps/communication/k8s/cinny` 用已钉版本，
-  `fnox exec -- just release cinny [<上游 tag>]` 换版本一起上线。细节见 infra 的 `apps/communication/k8s/README.md`。
+- 升级在 infra 仓库：`fnox exec -- just release cinny [<上游 tag>]`，默认上游最新发版，只钉摘要、不构建。
+  上线、停用见 infra 的 `apps/communication/k8s/README.md`。
 - 恢复自建：infra 的 `apps/communication/release.sh` 已去掉 cinny 的构建分支，从 infra 提交 `abb4ad6` 的父提交
   取回；镜像推 `ghcr.io/yebei199/cinny`，需要带 `write:packages` 的 gh token 和 docker 登录，目前只有 pc1 有。
 - GitHub Actions 已关闭（托管 runner 不可用），不走上游的工作流。
